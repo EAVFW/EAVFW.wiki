@@ -1,1 +1,3 @@
 Welcome to the EAVFW wiki!
+
+This will explain procedure for creating a new EAV project ...
