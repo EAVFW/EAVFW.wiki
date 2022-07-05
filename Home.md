@@ -5,7 +5,7 @@ Following is an overview of the required steps needed to complete to create a ne
 <br>This involves a collection of instructions taken primarily from EAVFW.Templates, and some information is also available in READMEs found in the project files.
 
 ### Part 1: Creating the solution
-**Status before:** None
+**Status before:** An installed Integrated Development Environment (IDE) able build C# projects (e.g. Visual Studio (VS))
 <br>**Status after:** A solution containing placeholder data, ready for further defining and customization.
 
 - Step 1: Clone the EAVFW.Templates repository to your local file system. (e.g. in a directory named "dev")
@@ -18,3 +18,8 @@ Following is an overview of the required steps needed to complete to create a ne
     - `<MyApp>` represents the name of the app project in the solution.
     - `<DatabaseName>` represents the name of the main database schema.
 (e.g. ```dotnet new eavfw --projectPrefix "MyOrg001" --mainAppReplace "MyEAVTestApp001" --databaseName "MyEAVTestAppDatabase001"```)
+- Step 7: When applying the framework the CLI output will request confirmation for the usage of different tools and extensions. You most likely want to accept all of them (`y` and hit enter when prompted).
+- Step 8: Open the project in an IDE (can be done simply be opening the .csproj file, from the newly created directory containing the solution, in VS).
+- Step 9: After the project has completed opening. Rebuild the solution twice. Then build the solution twice.
+
+
