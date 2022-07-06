@@ -22,4 +22,14 @@ Following is an overview of the required steps needed to complete to create a ne
 - Step 8: Open the project in an IDE (can be done simply be opening the .csproj file, from the newly created directory containing the solution, in VS).
 - Step 9: After the project has completed opening. Rebuild the solution twice. Then build the solution twice.
 
+### Part 2: Setting up the web portal
+**Status before:** Completed _Part 1: Creating the solution_
+<br>**Status after:** A project that is able to be opened in the browser
+
+- Step 1: Open a CLI in the root of the repository created in _Part 1_
+- Step 2: Generate the web files using ```npm run eav-nextjs``` .
+- Step 3: Install the needed dependencies using ```npm install --force```
+- Step 4: Navigate to the web portal in the CLI. Can be done using ```cd .\apps\<customerAcronym>.<MyApp>``` where <customerAcronym> and <MyApp> is replaced by the names you chose in part 1 (you can click tab in most CLIs to get suggestions).
+- Step 5: 
+
 
