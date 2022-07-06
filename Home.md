@@ -30,6 +30,6 @@ Following is an overview of the required steps needed to complete to create a ne
 - Step 2: Generate the web files using ```npm run eav-nextjs``` .
 - Step 3: Install the needed dependencies using ```npm install --force```
 - Step 4: Navigate to the web portal in the CLI. Can be done using ```cd .\apps\<customerAcronym>.<MyApp>``` where <customerAcronym> and <MyApp> is replaced by the names you chose in part 1 (you can click tab in most CLIs to get suggestions).
-- Step 5: 
+- Step 5: Build the web project with ```npm run build```.
 
 
