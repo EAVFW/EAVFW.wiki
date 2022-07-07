@@ -10,7 +10,7 @@ Following is an overview of the required steps needed to complete to create a ne
 
 - Step 1: Clone the EAVFW.Templates repository to your local file system. (e.g. in a directory named "dev")
 - Step 2: Open a CLI in the root of the cloned EAVFW.Templates
-- Step 3: Install framework using ```dotnet new --install .\templates\EAVFW\``` . This will allow the use of the framework at the same level as the folder containing the root of the repository. Meaning a folder in the File Explorer where the folder "EAVFW.Templates" (or whatever you changed the name to when cloning) is located.
+- Step 3: Install framework using ```dotnet new --install .\templates\EAVFW\``` and then ```dotnet new --install .\templates\EAVFW.NextJS\```. This will allow the use of the framework at the same level as the folder containing the root of the repository. Meaning a folder in the File Explorer where the folder "EAVFW.Templates" (or whatever you changed the name to when cloning) is located.
 - Step 4: Make a new directory at the same level as the cloned EAVFW.Templates. This directory will become the root directory for the generated EAV project. (e.g. a new directory called "MyEAV001" located in the "dev" directory)
 - Step 5: Open a CLI in the root of the new directory.
 - Step 6: Start the new project by using ```dotnet new eavfw --projectPrefix "<customerAcronym>" --mainAppReplace "<MyApp>" --databaseName "<DatabaseName>"``` . Where:
