@@ -14,9 +14,9 @@ Following is an overview of the required steps needed to complete to create a ne
 - Step 4: Make a new directory at the same level as the cloned EAVFW.Templates. This directory will become the root directory for the generated EAV project. (e.g. a new directory called "MyEAV001" located in the "dev" directory)
 - Step 5: Open a CLI in the root of the new directory.
 - Step 6: Start the new project by using ```dotnet new eavfw --projectPrefix "<customerAcronym>" --mainAppReplace "<MyApp>" --databaseName "<DatabaseName>"``` . Where:
-    - `<customerAcronym>` represents an acronym or short name for the customer for which the solution will be developed. 
-    - `<MyApp>` represents the name of the app project in the solution.
-    - `<DatabaseName>` represents the name of the main database schema.
+    - ```<customerAcronym>``` represents an acronym or short name for the customer for which the solution will be developed. 
+    - ```<MyApp>``` represents the name of the app project in the solution.
+    - ```<DatabaseName>``` represents the name of the main database schema.
 (e.g. ```dotnet new eavfw --projectPrefix "MyOrg001" --mainAppReplace "MyEAVTestApp001" --databaseName "MyEAVTestAppDatabase001"```)
 - Step 7: When applying the framework the CLI output will request confirmation for the usage of different tools and extensions. You most likely want to accept all of them (`y` and hit enter when prompted).
 - Step 8: Open the project in an IDE (can be done simply be opening the .csproj file, from the newly created directory containing the solution, in VS).
@@ -30,6 +30,16 @@ Following is an overview of the required steps needed to complete to create a ne
 - Step 2: Generate the web files using ```npm run eav-nextjs``` .
 - Step 3: Install the needed dependencies using ```npm install --force```
 - Step 4: Navigate to the web portal in the CLI. Can be done using ```cd .\apps\<customerAcronym>.<MyApp>``` where <customerAcronym> and <MyApp> is replaced by the names you chose in part 1 (you can click tab in most CLIs to get suggestions).
-- Step 5: Build the web project with ```npm run build```.
+- Step 5: Build the web project with ```npm run build```. 
 
 
+### Part 1 & 2 - Quick setup
+**Status before:** An installed Integrated Development Environment (IDE) able build C# projects (e.g. Visual Studio (VS))
+<br>**Status after:** A project that is able to be opened in the browser
+
+- Step 1: Clone the EAVFW.Templates repository to your local file system. (e.g. in a directory named "dev")
+- Step 2: Open a CLI in the root of the cloned EAVFW.Templates
+- Step 3: Install framework using ```dotnet new --install .\templates\EAVFW\``` and then ```dotnet new --install .\templates\EAVFW.NextJS\```. This will allow the use of the framework at the same level as the folder containing the root of the repository. Meaning a folder in the File Explorer where the folder "EAVFW.Templates" (or whatever you changed the name to when cloning) is located.
+- step 4: Run the commands ```cd ..\ ; mkdir EAV002 ; cd EAV002 ; dotnet new eavfw --projectPrefix "MyOrg002" --mainAppReplace "MyEAVTestApp002" --databaseName "MyEAVTestAppDatabase002"```
+- Step 5: When applying the framework the CLI output will request confirmation for the usage of different tools and extensions. You most likely want to accept all of them (`y` and hit enter when prompted).
+- step 6: Run the commands ```npm run gm ; npm run eav-nextjs ; npm install --force ; npm run buildforrun```. 
