@@ -43,12 +43,13 @@ Following is an overview of the required steps needed to complete to create a ne
 
 
 ### Part 4: Setup DB
-**Status before:** Completed _Part 3: Readying runnable project_ , docker installed
+**Status before:** Completed _Part 3: Readying runnable project_ , docker installed, Azure storage emulator installed and running
 <br>**Status after:** A project with a underlying local database instance running in a docker container
 
 (Following steps depend on npm scripts in the root projects package.json. To see the commands behind the defined scripts, view the package.json in the solution items folder)
-- Step 1: ...
-
+- Step 1: In the root of your project, run ```npm run db-connection-string``` to setup user secret for connecting to the database, that will get setup in the following steps.
+- Step 2: If you don't already have a container using the name you picked as `<customerAcronym>`, then run ```npm run db-create```. Otherwise, if you already have a container using that name, and you don't mind overwriting it, run ```npm run db-recreate```. This will start a running docker container with a database generated from a script made for initializing the starting point for the database in your project.
+- If you wish to see the create
 
 
 
