@@ -34,12 +34,23 @@ Following is an overview of the required steps needed to complete to create a ne
 - Step 5: Build the web project with ```npm run build```. 
 
 ### Part 3: Readying runnable project
-**Status before:** Completed _Part 2: Setting up the web portal_ , docker installed
+**Status before:** Completed _Part 2: Setting up the web portal_
 <br>**Status after:** A project that is able to be opened in the browser
 
 - Step 1: Navigate to the web portal in the CLI. Can be done using ```cd .\apps\<customerAcronym>.<MyApp>``` where <customerAcronym> and <MyApp> is replaced by the names you chose in part 1 (you can click tab in most CLIs to get suggestions).
 - Step 2: Set the configuration for SMTP by running ```dotnet user-secrets set "Smtp:Port" "2500" ; dotnet user-secrets set "Smtp:Host" "127.0.0.1" ; dotnet user-secrets set "Smtp:EnableEmails" "true"``` .
 - Step 3: Add connection string for establishing db connection locally by running ```dotnet user-secrets set "ConnectionStrings:ApplicationDb" "Server=localhost; Initial Catalog=databaseName; User ID=sa; Password=Bigs3cRet"``` .
+
+
+### Part 4: Setup DB
+**Status before:** Completed _Part 3: Readying runnable project_ , docker installed
+<br>**Status after:** A project with a underlying local database instance running in a docker container
+
+(Following steps depend on npm scripts in the root projects package.json. To see the commands behind the defined scripts, view the package.json in the solution items folder)
+- Step 1: ...
+
+
+
 
 #### Setup DB:
 ```
