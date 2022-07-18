@@ -16,11 +16,12 @@ Following is an overview of the required steps needed to complete to create a ne
 - Step 6: Start the new project by using ```dotnet new eavfw --projectPrefix "<customerAcronym>" --mainAppReplace "<MyApp>" --databaseName "<DatabaseName>"``` . Where:
     - ```<customerAcronym>``` represents an acronym or short name for the customer for which the solution will be developed. 
     - ```<MyApp>``` represents the name of the app project in the solution.
-    - ```<DatabaseName>``` represents the name of the main database schema.
+    - ```<DatabaseName>``` represents the name of the main database.
+
 (e.g. ```dotnet new eavfw --projectPrefix "MyOrg001" --mainAppReplace "MyEAVTestApp001" --databaseName "MyEAVTestAppDatabase001"```)
 - Step 7: When applying the framework the CLI output will request confirmation for the usage of different tools and extensions. You most likely want to accept all of them (`y` and hit enter when prompted).
 - Step 8: Open the project in an IDE (can be done simply be opening the .csproj file, from the newly created directory containing the solution, in VS).
-- Step 9: After the project has completed opening. Rebuild the solution twice. Then build the solution twice.
+- Step 9: After the project has completed opening. Rebuild the solution once. Then build the solution twice.
 
 ### Part 2: Setting up the web portal
 **Status before:** Completed _Part 1: Creating the solution_
@@ -31,6 +32,34 @@ Following is an overview of the required steps needed to complete to create a ne
 - Step 3: Install the needed dependencies using ```npm install --force```
 - Step 4: Navigate to the web portal in the CLI. Can be done using ```cd .\apps\<customerAcronym>.<MyApp>``` where <customerAcronym> and <MyApp> is replaced by the names you chose in part 1 (you can click tab in most CLIs to get suggestions).
 - Step 5: Build the web project with ```npm run build```. 
+
+### Part 3: Readying runnable project
+**Status before:** Completed _Part 2: Setting up the web portal_ , docker installed
+<br>**Status after:** A project that is able to be opened in the browser
+
+- Step 1: Navigate to the web portal in the CLI. Can be done using ```cd .\apps\<customerAcronym>.<MyApp>``` where <customerAcronym> and <MyApp> is replaced by the names you chose in part 1 (you can click tab in most CLIs to get suggestions).
+- Step 2: Set the configuration for SMTP by running ```dotnet user-secrets set "Smtp:Port" "2500" ; dotnet user-secrets set "Smtp:Host" "127.0.0.1" ; dotnet user-secrets set "Smtp:EnableEmails" "true"``` .
+- Step 3: Add connection string for establishing db connection locally by running ```dotnet user-secrets set "ConnectionStrings:ApplicationDb" "Server=localhost; Initial Catalog=databaseName; User ID=sa; Password=Bigs3cRet"``` .
+
+#### Setup DB:
+```
+docker run -v ${PWD}/../../scripts/DLF.ArbejdstidsRegistrering.HelperScripts/bin/Debug/netcoreapp3.1/dbinit/:/opt/dbinit/ -e 'ACCEPT_EULA=Y' -e 'SA_PASSWORD=Bigs3cRet' -e 'MSSQL_PID=Express' -p 1444:1433 --name dlf -d mcr.microsoft.com/mssql/server:2019-latest
+
+dotnet user-secrets set "ConnectionString" "Server=127.0.0.1,1444; Initial Catalog=<customerAcronym>; User ID=sa; Password=Bigs3cRet;TrustServerCertificate=true"
+
+```
+
+#### generate .cert files:
+**Status before:** openssl installed
+
+- Step 1: In the .\apps\<customerAcronym>.<MyApp> folder, create a .cert open a terminal in that folder (from the .\apps\<customerAcronym>.<MyApp>, run ```mkdir .cert ; cd .cert```
+- Step 2: from the CLI in the .cert directory, run ```<locationForOpenSSLInstallation>\OpenSSL\bin\openssl.exe req -x509 -nodes -new -sha256 -days 1024 -newkey rsa:2048 -keyout RootCA.key -out RootCA.pem -subj "/C=US/CN=Example-Root-CA" -config <locationForOpenSSLInstallation>\OpenSSL\bin\openssl.cnf```
+
+
+
+
+
+
 
 
 ### Part 1 & 2 - Quick setup
