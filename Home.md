@@ -1,3 +1,12 @@
 Welcome to the EAVFW wiki!
 
+#### For setting up a new EAV project from a template:
+[Setup-new-EAV-project](https://github.com/EAVFW/EAVFW/wiki/Setup-new-EAV-project)
 
+
+#### For browsing solutions to errors found by other developers working on ab EAV project:
+[Troubleshooting](https://github.com/EAVFW/EAVFW/wiki/Troubleshooting)
+
+
+#### For a guide to setup development tools for working on the project:
+[Development tools](https://github.com/EAVFW/EAVFW/wiki/Development-tools)
