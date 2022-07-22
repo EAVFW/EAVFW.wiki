@@ -4,6 +4,58 @@ Welcome to the EAVFW wiki!
 Following is an overview of the required steps needed to complete to create a new EAV solution.
 <br>This involves a collection of instructions taken primarily from EAVFW.Templates, and some information is also available in READMEs found in the project files.
 
+### Recommended development tools
+Following programs are recommended to use when working on the project:
+- Windows Terminal : For running CLI commands, starting development server, etc.
+- Visual Studio : Standard IDE for the projects development, building, running, debugging, etc.
+- Docker desktop : Gives a clear overview of running containers, snapshots of containers, etc.
+- Microsoft SQL Server Management Studio (SSMS) : Good for making database operations, and easily viewing data in tables, etc.
+- Github : For version control. Especially makes it easier for multiple developers to work on the project concurrently.
+
+### Quick setup
+**Status before:** An installed Integrated Development Environment (IDE) able build C# projects (e.g. Visual Studio (VS))
+<br>**Status after:** A project that is able to be opened in the browser
+
+- Step 1: Clone the EAVFW.Templates repository to your local file system. (e.g. in a directory named "dev")
+- Step 2: Open a CLI in the root of the cloned EAVFW.Templates
+- Step 3: Install framework using ```dotnet new --install .\templates\EAVFW\``` and then ```dotnet new --install .\templates\EAVFW.NextJS\```. This will allow the use of the framework at the same level as the folder containing the root of the repository. Meaning a folder in the File Explorer where the folder "EAVFW.Templates" (or whatever you changed the name to when cloning) is located.
+- Step 4: Start the new project by using 
+```dotnet new eavfw --projectPrefix "<customerAcronym>" --mainAppReplace "<MyApp>" --databaseName "<DatabaseName>" --yourUserName "<YourUserName>" --yourUserEmail "<YourEmail>" --yourUserPrincipalName "<YourUserPrincipalName>"  --yourUserName "<YourName>" --yourUserEmail "<YourMail>" --yourUserPrincipalName "<YourFullNameInPascalCase>``` . Where:
+    - ```<customerAcronym>``` represents an acronym or short name for the customer for which the solution will be developed. 
+    - ```<MyApp>``` represents the name of the app project in the solution.
+    - ```<DatabaseName>``` represents the name of the main database.
+    - ```<DatabaseName>``` represents the name of the main database.
+
+- step 4: Run the commands ```cd ..\ ; mkdir EAV002 ; cd EAV002 ; dotnet new eavfw --projectPrefix "MyOrg002" --mainAppReplace "MyEAVTestApp002" --databaseName "MyEAVTestAppDatabase002" --yourUserName "Emil Lundqvist" --yourUserEmail "ejl@delegate.dk" --yourUserPrincipalName "EmilJohannesLundqvist"```
+- Step 5: When applying the framework the CLI output will request confirmation for the usage of different tools and extensions. You most likely want to accept all of them (`y` and hit enter when prompted).
+- Step 6: Run the commands ```npm run gm ; npm run eav-nextjs ; npm install --force ; npm run buildforrun```. This will install dependencies and setup the web portal.
+- Step 7: Open the solution file (can be done either from File explorer, your IDE or via the command ```npm run open-sln```).
+- Step 8: Build the solution.
+- Step 9: Run the commands ```npm run mail-server-config ; npm run mail-create ; npm run db-create```. This will start a mailslurper in and a database instance in separate docker containers. If an error is encountered during this follow the more in depth steps in _Setup DB_ and _Setup mailslurper_. You might just have docker containers runnning on the same port, or using the same name. In that case run the command ```npm run db-recreate``` to stop and remove, and then recreate the database container. Same thing can be done for the mail container by running ```npm run mail-recreate```.
+- Step 10 (TEMP): In the web application project (in the apps folder) expand the 'Infrastructure' folder, and open 'PasswordlessExtensions.cs' in a tab in the IDE. Then go to Line 90, set a breakpoint on the lambda function with "url".
+  - (in Visual Studio) move the cursor inside the string after the lambda expression and press 'F9'. You can also choose to set 'watch' on the variable "url".
+  - (in VSCODE) You can set a breakpoint on the line and choose to debup the lambda function.
+- Step 11 (TEMP): Run the web application project in debug configuration. This will open up a browser window on [https://localhost:44390/Account/Login/?ReturnUrl=%2F](https://localhost:44390/Account/Login/?ReturnUrl=%2F).
+- Step 12: Input your email (the one you created the project with, or defined in package.json npm script) and press 'Login'.
+![image](https://user-images.githubusercontent.com/42939315/180197588-538c0f9c-24ad-425c-8025-f9f0612dedd4.png)
+- Step 13 (TEMP): In the IDE, your code should be paused at the breakpoint you set earlier. Here you should hold your curser over the "url" variable, or from the 'watch' you set on "url, copy the value containing the url you need to login. Then press 'Continue' on the debugger.
+![image](https://user-images.githubusercontent.com/42939315/180196347-3b25fe3a-3860-47bb-aa2d-5a632f1ac2d2.png)
+- Step 14 (TEMP): To login just paste the copied url into the addressbar of a browser tab and remove the string literals at the start and end of the address. Going to this address will then login to the system as your user. Saving the address as a bookmark will make it easier to open again at a later point.
+![image](https://user-images.githubusercontent.com/42939315/180199022-dfaaa3d1-0253-4327-b716-5859b3422bb5.png)
+<br>v<br>
+![image](https://user-images.githubusercontent.com/42939315/180199157-2986ff51-9b8c-4514-bf1e-9e92cae0caf9.png)
+
+- Now you have successfully setup and opened the initial EAV project and are ready to develop.
+
+
+<br>
+<br>
+
+
+
+
+
+
 ### Part 1: Creating the solution
 **Status before:** An installed Integrated Development Environment (IDE) able build C# projects (e.g. Visual Studio (VS))
 <br>**Status after:** A solution containing placeholder data, ready for further defining and customization.
@@ -68,36 +120,3 @@ dotnet user-secrets set "ConnectionString" "Server=127.0.0.1,1444; Initial Catal
 - Step 2: from the CLI in the .cert directory, run ```<locationForOpenSSLInstallation>\OpenSSL\bin\openssl.exe req -x509 -nodes -new -sha256 -days 1024 -newkey rsa:2048 -keyout RootCA.key -out RootCA.pem -subj "/C=US/CN=Example-Root-CA" -config <locationForOpenSSLInstallation>\OpenSSL\bin\openssl.cnf```
 
 
-
-
-
-
-
-
-### Quick setup
-**Status before:** An installed Integrated Development Environment (IDE) able build C# projects (e.g. Visual Studio (VS))
-<br>**Status after:** A project that is able to be opened in the browser
-
-- Step 1: Clone the EAVFW.Templates repository to your local file system. (e.g. in a directory named "dev")
-- Step 2: Open a CLI in the root of the cloned EAVFW.Templates
-- Step 3: Install framework using ```dotnet new --install .\templates\EAVFW\``` and then ```dotnet new --install .\templates\EAVFW.NextJS\```. This will allow the use of the framework at the same level as the folder containing the root of the repository. Meaning a folder in the File Explorer where the folder "EAVFW.Templates" (or whatever you changed the name to when cloning) is located.
-- step 4: Run the commands ```cd ..\ ; mkdir EAV002 ; cd EAV002 ; dotnet new eavfw --projectPrefix "MyOrg002" --mainAppReplace "MyEAVTestApp002" --databaseName "MyEAVTestAppDatabase002" --yourUserName "Emil Lundqvist" --yourUserEmail "ejl@delegate.dk" --yourUserPrincipalName "EmilJohannesLundqvist"```
-- Step 5: When applying the framework the CLI output will request confirmation for the usage of different tools and extensions. You most likely want to accept all of them (`y` and hit enter when prompted).
-- Step 6: Run the commands ```npm run gm ; npm run eav-nextjs ; npm install --force ; npm run buildforrun```. This will install dependencies and setup the web portal.
-- Step 7: Open the solution file (can be done either from File explorer, your IDE or via the command ```npm run open-sln```).
-- Step 8: Build the solution twice in debug configuration.
-- Step 9: Run the commands ```npm run mail-server-config ; npm run mail-create ; npm run db-create```. This will start a mailslurper in and a database instance in separate docker containers. If an error is encountered during this follow the more in depth steps in _Setup DB_ and _Setup mailslurper_. You might just have docker containers runnning on the same port, or using the same name. In that case run the command ```npm run db-recreate``` to stop and remove, and then recreate the database container. Same thing can be done for the mail container by running ```npm run mail-recreate```.
-- Step 10 (TEMP): In the web application project (in the apps folder) expand the 'Infrastructure' folder, and open 'PasswordlessExtensions.cs' in a tab in the IDE. Then go to Line 90, set a breakpoint on the lambda function with "url".
-  - (in Visual Studio) move the cursor inside the string after the lambda expression and press 'F9'. You can also choose to set 'watch' on the variable "url".
-  - (in VSCODE) You can set a breakpoint on the line and choose to debup the lambda function.
-- Step 11 (TEMP): Run the web application project in debug configuration. This will open up a browser window on [https://localhost:44390/Account/Login/?ReturnUrl=%2F](https://localhost:44390/Account/Login/?ReturnUrl=%2F).
-- Step 12: Input your email (the one you created the project with, or defined in package.json npm script) and press 'Login'.
-![image](https://user-images.githubusercontent.com/42939315/180197588-538c0f9c-24ad-425c-8025-f9f0612dedd4.png)
-- Step 13 (TEMP): In the IDE, your code should be paused at the breakpoint you set earlier. Here you should hold your curser over the "url" variable, or from the 'watch' you set on "url, copy the value containing the url you need to login. Then press 'Continue' on the debugger.
-![image](https://user-images.githubusercontent.com/42939315/180196347-3b25fe3a-3860-47bb-aa2d-5a632f1ac2d2.png)
-- Step 14 (TEMP): To login just paste the copied url into the addressbar of a browser tab and remove the string literals at the start and end of the address. Going to this address will then login to the system as your user. Saving the address as a bookmark will make it easier to open again at a later point.
-![image](https://user-images.githubusercontent.com/42939315/180199022-dfaaa3d1-0253-4327-b716-5859b3422bb5.png)
-<br>v<br>
-![image](https://user-images.githubusercontent.com/42939315/180199157-2986ff51-9b8c-4514-bf1e-9e92cae0caf9.png)
-
-- Now you have successfully setup and opened the initial EAV project and are ready to develop.
