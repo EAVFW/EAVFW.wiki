@@ -17,7 +17,7 @@ Following programs are recommended to use when working on the project:
 - Step 1: Clone the EAVFW.Templates repository to your local file system. (e.g. in a directory named "dev")
 - Step 2: Open a CLI in the root of the cloned EAVFW.Templates
 - Step 3: Install framework using ```dotnet new --install .\templates\EAVFW\``` and then ```dotnet new --install .\templates\EAVFW.NextJS\```. This will allow the use of the framework at the same level as the folder containing the root of the repository. Meaning a folder in the File Explorer where the folder "EAVFW.Templates" (or whatever you changed the name to when cloning) is located.
-- Step 4: Create the containing directory and enter it by running ```cd ..\ ; mkdir EAV002 ; cd EAV002```
+- Step 4: Create the containing directory and enter it by running ```cd ..\ ; mkdir EAV002 ; cd EAV002``` (Windows Terminal) or ```cd ..\ && mkdir EAV002 && cd EAV002``` (Command prompt).
 - Step 5: Start the new project by using 
 ```dotnet new eavfw --projectPrefix "<customerAcronym>" --mainAppReplace "<MyApp>" --databaseName "<DatabaseName>" --yourUserName "<YourName>" --yourUserEmail "<YourEmail>" --yourUserPrincipalName "<YourFullNameInPascalCase>``` . Where:
     - ```<customerAcronym>``` represents an acronym or short name for the customer for which the solution will be developed. 
@@ -29,11 +29,11 @@ Following programs are recommended to use when working on the project:
 <br>(e.g. ```dotnet new eavfw --projectPrefix "MyOrg002" --mainAppReplace "MyEAVTestApp002" --databaseName "MyEAVTestAppDatabase002" --yourUserName "Emil Lundqvist" --yourUserEmail "ejl@delegate.dk" --yourUserPrincipalName "EmilJohannesLundqvist"```)
 
 - Step 6: When applying the framework the CLI output will request confirmation for the usage of different tools and extensions. You most likely want to accept all of them (`y` and hit enter when prompted).
-- Step 7: Run the commands ```npm run gm ; npm run eav-nextjs ; npm install --force ; npm run buildforrun```. This will install dependencies and setup the web portal.
+- Step 7: Run the commands ```npm run gm ; npm run eav-nextjs ; npm install --force ; npm run buildforrun``` (Windows Terminal) or ```npm run gm && npm run eav-nextjs && npm install --force && npm run buildforrun``` (Command prompt). This will install dependencies and setup the web portal.
 - Step 8: Open the solution file (can be done either from File explorer, your IDE or via the command ```npm run open-sln```).
 - Step 9: Build the solution.
 - Step 10: Run the command ```npm run set-user-secrets```. This will set the configuration variables for the mailserver in user-secrets, as well as the connection string to the data base. 
-- Step 11: Run ```npm run mail-create ; npm run db-create``` This will start a mailslurper in and a database instance in separate docker containers. If an error is encountered during this follow the more in depth steps in _Setup DB_ and _Setup mailslurper_. You might just have docker containers runnning on the same port, or using the same name. In that case run the command ```npm run db-recreate``` to stop and remove, and then recreate the database container. Same thing can be done for the mail container by running ```npm run mail-recreate```.
+- Step 11: Run ```npm run mail-create ; npm run db-create``` (Windows Terminal) or ```npm run mail-create && npm run db-create``` (Command prompt). This will start a mailslurper in and a database instance in separate docker containers. If an error is encountered during this follow the more in depth steps in _Setup DB_ and _Setup mailslurper_. You might just have docker containers runnning on the same port, or using the same name. In that case run the command ```npm run db-recreate``` to stop and remove, and then recreate the database container. Same thing can be done for the mail container by running ```npm run mail-recreate```.
 - Step 12 (TEMP): In the web application project (in the apps folder) expand the 'Infrastructure' folder, and open 'PasswordlessExtensions.cs' in a tab in the IDE. Then go to Line 90, set a breakpoint on the lambda function with "url".
   - (in Visual Studio) move the cursor inside the string after the lambda expression and press 'F9'. You can also choose to set 'watch' on the variable "url".
   - (in VSCODE) You can set a breakpoint on the line and choose to debup the lambda function.
