@@ -103,14 +103,3 @@ For more information see [Development tools](https://github.com/EAVFW/EAVFW/wiki
 **Status before:** Completed _Part 3: Setup mailserver and database_
 <br>**Status after:** Access to the webportal as the admin user setup in the local database
 - Follow Step 12 though 16 in _Quick setup_
-
-## Continued development
-- For adding entities modify manifest.json in the root project, and run ```npm run gm``` to apply the changes to the generated manifest used in the web project and database. 
-  - If changes modify underlying datamodel, the database needs to be recreated. To do this run ```npm run db-recreate``` from the root of the project.
-- For running development server and getting instant feedback on changes (or quick feedback on manifest changes requiring an ```npm run gm```). Start the development server on port 3000 by running ```npm run localdev``` from the project root or ```npm run start``` from the web project. Then the it should be accessible on https://localhost:3000/ in a browser tab in the same window sharing a running instance of the project with a signed in user. The development server also gives better feedback in errors, so use it when testing and expecting an error on which you need more information.
-- For getting overview and possibly making SQL calls it is recommended to use SQL Server Management Studio, see: [SSMS](https://github.com/EAVFW/EAVFW/wiki/Development-tools#microsoft-sql-server-management-studio-ssms). Connect using the credentials from the scripts in package.json. Default is:<br>
-![image](https://user-images.githubusercontent.com/42939315/181011316-7096597d-8bc9-4138-b756-2a3e07b22394.png)
-With the password Bigs3cRet
-- For adding custom components write them as TypeScript or JavaScript in the web application project's components/CustomControls folder. Then reference the affected entity in manifest using ```"control": "<NameOfControl>"```, and export and reference in components/CustomControls/index.ts. ... ToDo more explaination ...
-- For adding plugins (operational logic running in the backend, e.g. filtering, serching, ommitting, automatic naming, etc.) ... ToDo explaination ...
-- 
