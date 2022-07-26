@@ -10,6 +10,8 @@ Following programs are recommended to use when working on the project:
 - Microsoft SQL Server Management Studio (SSMS) : Good for making database operations, and easily viewing data in tables, etc.
 - Github : For version control. Especially makes it easier for multiple developers to work on the project concurrently.
 
+For more information see [Development tools](https://github.com/EAVFW/EAVFW/wiki/Development-tools)
+
 ### Quick setup
 **Status before:** An installed Integrated Development Environment (IDE) able build C# projects (e.g. Visual Studio (VS))
 <br>**Status after:** A project that is able to be opened in the browser
