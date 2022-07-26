@@ -1,7 +1,7 @@
 Welcome to the EAVFW wiki!
 
 #### For setting up a new EAV project from a template:
-[Setup-new-EAV-project](https://github.com/EAVFW/EAVFW/wiki/Setup-new-EAV-project)
+[Setup new EAV project](https://github.com/EAVFW/EAVFW/wiki/Setup-new-EAV-project)
 
 
 #### For browsing solutions to errors found by other developers working on ab EAV project:
@@ -10,3 +10,6 @@ Welcome to the EAVFW wiki!
 
 #### For a guide to setup development tools for working on the project:
 [Development tools](https://github.com/EAVFW/EAVFW/wiki/Development-tools)
+
+#### For a guide on development, and a list of used technologies and frameworks:
+[Development guide and theory](https://github.com/EAVFW/EAVFW/wiki/Development-guide-and-theory)
