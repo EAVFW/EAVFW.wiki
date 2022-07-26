@@ -14,3 +14,10 @@
 - Problem: The version defined in global.json in the root of the project is not installed on the computer.
   - Solution: Install the SDK from https://dotnet.microsoft.com/en-us/download/dotnet.
   - Alternative: Run the command ```./dotnet-install.ps1 -Version 6.0.203 -InstallDir "C:/Program Files/dotnet"``` from the root of the project in an admin CLI (Check that the version to install is the one defined in global.json and ensure that you update the installDir accordingly if you have a custom path for dotnet SDKs).
+
+
+### Docker container problems
+- Problem: The name of the container is already in use.
+  - Solution: This is most likely from running the same command earlier. In that case either modify the name in the command located in the root projects package.json, or, in the project root, run the CLI command ```npm run mail-recreate``` (for mail server) or ```npm run db-recreate``` (for database).
+- Problem: A port the container wants to use is used by another process.
+  - Solution: This is most likely because you have another container running, which uses one or more ports that are the same as the ones to be used by the container you are trying to setup. If you don't have anything important running on the containers, and only need to use docker for this project, simply stop all running containers using the command ```docker kill $(docker ps -q)```. Alternatively manually stop the containers using either CLI commands or docker desktop.
