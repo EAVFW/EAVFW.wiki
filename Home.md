@@ -1,5 +1,8 @@
 Welcome to the EAVFW wiki!
 
+#### Read about EAVFW?
+[What is EAVFW?](https://github.com/EAVFW/EAVFW/wiki/EAVFW-Explained)
+
 #### For setting up a new EAV project from a template:
 [Setup new EAV project](https://github.com/EAVFW/EAVFW/wiki/Setup-new-EAV-project)
 
