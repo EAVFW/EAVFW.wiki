@@ -32,7 +32,7 @@ For more information see [Development tools](https://github.com/EAVFW/EAVFW/wiki
 <br>(e.g. ```dotnet new eavfw --namespace "MyOrg002" --appName "MyEAVTestApp002" --databaseName "MyEAVTestAppDatabase002" --yourUserName "Emil Lundqvist" --yourUserEmail "ejl@delegate.dk" --yourUserPrincipalName "EmilJohannesLundqvist" --dotnetSDK "6.0.203"```)
 
 - Step 6: When applying the framework the CLI output will request confirmation for the usage of different tools and extensions. You most likely want to accept all of them (`y` and hit enter when prompted).
-- Step 7: Run the commands ```npm run gm ; npm run eavfw-nextjs ; npm install --force ; npm run buildforrun``` (Windows Terminal) or ```npm run gm && npm run eavfw-nextjs && npm install --force && npm run buildforrun``` (Command prompt). This will install dependencies and setup the web portal.
+- Step 7: Run the commands ```npm run gm ; npm run eavfw-nextjs ; npm install --force ; npm run build``` (Windows Terminal) or ```npm run gm && npm run eavfw-nextjs && npm install --force && npm run build``` (Command prompt). This will install dependencies and setup the web portal.
 - Step 8: Open the solution file (can be done either from File explorer, your IDE or via the command ```npm run open-sln```).
 - Step 9: Build the solution.
 - Step 10: Run the command ```npm run set-user-secrets```. This will set the configuration variables for the mailserver in user-secrets, as well as the connection string to the data base. 
@@ -91,7 +91,7 @@ For more information see [Development tools](https://github.com/EAVFW/EAVFW/wiki
 - Step 1: Open a CLI in the root of the repository created in _Part 1_
 - Step 2: Generate the web files using ```npm run eavfw-nextjs``` .
 - Step 3: Install the needed dependencies using ```npm install --force```
-- Step 4: Build and export the files needed in the web portal by running ```npm run buildforrun```.
+- Step 4: Build and export the files needed in the web portal by running ```npm run build```.
 
 ### Part 3: Setup mailserver and database
 **Status before:** Completed _Part 2: Setting up the web portal_
