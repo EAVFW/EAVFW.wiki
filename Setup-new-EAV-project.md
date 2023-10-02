@@ -21,7 +21,7 @@ For more information see [Development tools](https://github.com/EAVFW/EAVFW/wiki
 - Step 3: Install framework using ```dotnet new --install .\templates\EAVFW\``` and then ```dotnet new --install .\templates\EAVFW.NextJS\```. This will allow the use of the framework at the same level as the folder containing the root of the repository. Meaning a folder in the File Explorer where the folder "EAVFW.Templates" (or whatever you changed the name to when cloning) is located.
 - Step 4: Create the containing directory and enter it by running ```cd ..\ ; mkdir <NameOfContainingFolder> ; cd <NameOfContainingFolder>``` (Windows Terminal) or ```cd ..\ && mkdir <NameOfContainingFolder> && cd <NameOfContainingFolder>``` (Command prompt), where ```<NameOfContainingFolder>``` is the name of the root directory in the project that will be created. <br>(e.g. ```cd ..\ ; mkdir EAV002 ; cd EAV002```)
 - Step 5: Start the new project by using 
-```dotnet new eavfw --namespace "<namespace>" --appName "<MyApp>" --databaseName "<DatabaseName>" --yourUserName "<YourName>" --yourUserEmail "<YourEmail>" --yourUserPrincipalName "<YourFullNameInPascalCase> --dotnetSDK "<targetSDKVersion>" ``` . Where:
+```dotnet new eavfw --namespace "<namespace>" --appName "<MyApp>" --databaseName "<DatabaseName>" --yourUserName "<YourName>" --yourUserEmail "<YourEmail>" --yourUserPrincipalName "<YourFullNameInPascalCase> --dotnetSDK "<targetSDKVersion>" --allow-scripts yes``` . Where:
     - ```<namespace>``` namespace for the solution. 
     - ```<MyApp>``` represents the name of the app project in the solution.
     - ```<DatabaseName>``` represents the name of the main database.
@@ -29,7 +29,7 @@ For more information see [Development tools](https://github.com/EAVFW/EAVFW/wiki
     - ```<YourEmail>``` the mail of the user, that gets added to the development database, and is used to get access to the web project.
     - ```<YourFullNameInPascalCase>``` the name of the user in PascalCaseFormat.<br>
     - ```<targetSDKVersion>``` version of the SDK for the project. Optional. Defaults to 6.0.302 if left out.
-<br>(e.g. ```dotnet new eavfw --namespace "MyOrg002" --appName "MyEAVTestApp002" --databaseName "MyEAVTestAppDatabase002" --yourUserName "Emil Lundqvist" --yourUserEmail "ejl@delegate.dk" --yourUserPrincipalName "EmilJohannesLundqvist" --dotnetSDK "6.0.203"```)
+<br>(e.g. ```dotnet new eavfw --namespace "MyOrg002" --appName "MyEAVTestApp002" --databaseName "MyEAVTestAppDatabase002" --yourUserName "Emil Lundqvist" --yourUserEmail "ejl@delegate.dk" --yourUserPrincipalName "EmilJohannesLundqvist" --dotnetSDK "6.0.203" --allow-scripts yes```)
 
 - Step 6: When applying the framework the CLI output will request confirmation for the usage of different tools and extensions. You most likely want to accept all of them (`y` and hit enter when prompted).
 - Step 7: Run the commands ```npm run gm ; npm run eavfw-nextjs ; npm install --force ; npm run build``` (Windows Terminal) or ```npm run gm && npm run eavfw-nextjs && npm install --force && npm run build``` (Command prompt). This will install dependencies and setup the web portal.
